@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Idade</title>
+</head>
+<body>
+
+  <h2>Descubra sua idade</h2>
+
+  <input type="number" id="ano" placeholder="Digite o ano de nascimento">
+  <br><br>
+  <button onclick="mostrarIdade()">Calcular idade</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function mostrarIdade() {
+      const anoNascimento = document.getElementById("ano").value;
+      const anoAtual = new Date().getFullYear();
+
+      if (anoNascimento === "") {
+        document.getElementById("resultado").innerText =
+          "Digite um ano valido.";
+        return;
+      }
+
+      if (anoNascimento > anoAtual) {
+        document.getElementById("resultado").innerText =
+          "esse ano é futuro 🙂";
+        return;
+      }
+
+      const idade = anoAtual - anoNascimento;
+      const idadeVermelha = "<span style='color:red'>" + idade + "</span>";
+
+      if (anoNascimento < 1926) {
+        document.getElementById("resultado").innerHTML =
+          "Voce tem " + idadeVermelha + " anos 😱";
+        return;
+      }
+
+      document.getElementById("resultado").innerHTML =
+        "Voce tem " + idadeVermelha + " anos.";
+    }
+  </script>
+
+</body>
+</html>
